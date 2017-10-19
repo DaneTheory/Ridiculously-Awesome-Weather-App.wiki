@@ -9,3 +9,5 @@
 ***
 
 [Wiki Glossary](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App.wiki.git)
+
+***
