@@ -5,3 +5,7 @@ The result of this is a larger, more verbose codebase. Keeping things vanilla as
 Questions/Concerns/Wants are always welcome. Enjoy!
 
 ***
+
+[Wiki Glossary](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App.wiki.git)
+
+***
