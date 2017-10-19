@@ -14,7 +14,11 @@ Questions/Concerns/Wants are always welcome. Enjoy!
 # Glossary
 * ### Original Code Challenge Documentation 
 * ### Code Challenge Solution Docs
-* ### Where to start **** - TODO
-* ### What's next **** - TODO
-* ### Further Learning **** - TODO
-* ### Roadmap **** - TODO
+* ### Where to start
+  * #### TODO
+* ### What's next
+  * #### TODO
+* ### Further Learning
+  * #### TODO
+* ### Roadmap
+  * #### TODO
