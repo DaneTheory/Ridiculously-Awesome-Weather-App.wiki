@@ -116,80 +116,77 @@ They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes 
 ***  
 ***  
   
-#### Global Application Data Specifications  
-###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
+#### Empty State Specifications  
+###### _Initial application state on load and when no favorite locations are currently set by the user (i.e. the user removed all existing favorite weather cards. The application will return to this state.)_  
   
-  
-1. #### TODO State  
+1. #### Empty State  
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen1.png)  
   
-
 ##### Specs  
   
-* React  
-
- 
+* React Components  
+  * Empty State Display Container - Is rendered within Main Container. Contains Stateless Functional Components for the SVG icon and text displayed beneath it.  
   
+
 * Redux  
   
-
- 
+ ****Utilizes Empty State defined already within Global Application Data Settings. This was done because the Empty State can be used across other Containers and components to assist in conditional rendering of Containers.  
+  
 ***  
 ***  
   
-#### Global Application Data Specifications  
-###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
+#### Basic Weather Card Favorite State Specifications  
+###### _If Empty State is no longer true, the user has submitted a favorite location to view weather data about. This state displays a grid of cards containing data relevant to selected locations via Googles autocomplete dialog API. The latitude and longitude of selected user favorites provided by Googles Autocomplete API is passed to an asynchronous ActionCreator (UserFavoriteActions) called fetchBasicDetails. This uses the Dark Sky API to return the necessary weather data for generating display of Basic Weather Card: Current temp, Min temp, Max temp, A condition string which is then used as a condition for a loop that returns the corresponding weather Icon, and location title information. Since the API is inconsistent in how it returns a location title because of an impossibly complex amount of possible variation (i.e. inputting the restaurant STK returns the full address for STK restaurant but not the Country whereas inputting New York City will return the correct format to mimic the desired UI described in the wireframe. To remedy this, I chose a general format for tile display based on the API response. In most cases, a state - city - country will populate the the title display. In cases where the user searches for locations outside the US, a title is generated to get as close as possible in displaying three separate location descriptors. However, in most cases this will default to the city - country only (i.e. London, England or Helsinki, Finland). In other scenarios where the user selects an entire continent or country as a favorite, then a single field is provided as the location title display (i.e. Uganda, China, or Australia))_  
   
-  
-2. #### TODO State
+2. #### Basic Weather Favorite Card State
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen2.png)  
   
-  
 ##### Specs  
   
 * React  
-
- 
+  * Basic Favorite Weather Card Container - Is rendered within Main Container. Composed of Basic Weather Card Stateless Functional Components generated based on the number of user favorites submitted by the user via the autocomplete input. After the user submits a location, Google Places API returns the latitude and longitude of the submitted location. This is then passed to the fetchBasicDetails Action Creator found in the UserFavorite Actions group. The fetchBasicDetails function is an asynchronous request to the 3rd party Dark Sky API and returns the relevant data needed to generate the UI as described in the wireframe.
+  * Additional Add Favorite Location single Card - Creating a single component for this conditionally rendered display would be overkill. Instead, the display for this single card is generated at the same time Basic Favorite Weather Card Container renders all Basic Weather Card Stateless Functional Components and is placed at the end of the list as per the wireframe. Inside the cars, a button is displayed that when clicked fires off the same logic handler used by the FAB button to toggle the display of the user input dialog box for selecting additional locations. As a personal preference driven by the desire to create a more intuitive UX, when both this button or the FAB button is clicked, the action is fired to automatically disable the active edit button display state which prevents additional clicking tom foolery that would have other been placed as a burden on the end user to get back to the intended UI for this state.
+  * Current Date in Day - Month - Year format - Is rendered within Navbar Container. Uses the MomentJS library for convenience in generating the correct Date format as per wireframes.  
+  * Edit Button Component - Is conditionally rendered within Navbar Container based on Empty State. If Empty State is true, the button is not displayed. If the opposite is true, the edit button is clearly displayed and ready for action. It's active state (achieved on user click) toggles a delete button for each active basic favorite weather card. It also changes the components test from Edit to Save. Again, if and when the user clicks on either of the two available buttons to add additional favorites then the Edit Buttons active State is diabled.
   
 * Redux  
+  ****In order to provide the end user with a better overall UX, two separate states are used here to handle desired favorite locations. First is the ****Temp Favorites State****, second is the ****Selected Favorites State****.  
+ ****Temp Favorites State****  
+ _When the user clicks either of the two buttons available that trigger the input dialog display to search for favorite locations, and subsequently selects multiple locations via the autocomplete input field within the dialog model, a temporary list of favorites is generated which reference the current state of locations active in the actual dialog itself. Since no wireframe was provided for what the user input dialog should look and act/feel like , I chose to go with what I felt would be a UX I would enjoy using. On search using the autocomplete dialog, the user can select up to 5 locations at one time to add to their favorites (and subsequently generating corresponding basic favorite weather cards for). The user can remove an unwanted selection before submission by clicking the provided X icon located on each location tag currently selected. This fires off an action which removes the user selected location from the Temp Favorites State array. The user then is visually notified of the removal by decreasing the number of currently active selections in the Dialog by one. The user can see in advance before the 5 location selection max and avoid any surprises from forgetting the current number versus the hard limit in a manual fashion. A better UX overall, I believe. Also, temp favorites may not be duplicated and code was written to ensure this seamless experience would always be consistent. If the user has many active favorites currently selected, they do not need to worry about accidentally duplicating location choices. This occurs twice, once if the user selects a location already present in the Temp location state array ****AND**** if the user selects a location already available in the current active list of favorites (i.e. denoted as basic favorite weather cards.) When the user is satisfied with their 5 location selections and clicks submit, Then the currently active temp locations from the input dialog are passed off to the fetchBasicDetails function referenced above. All subsequently selected favorite locations are passed to the function as well. This ensures no data currently displayed ends up going stale and inaccurate because of a lack of use to manually update_  
+  * location: a temporary holder for the user's input value in the dialog modal.
+  * selectedFavorites: the list of temp favorites intended for submission. Avoids any accidental duplicate submission errors made by the user.  
   
-
+ ****User Favorites State****  
+ _After deciding the up to 5 locations limit, and clicks the submit button provided within the dialog input modal, the data existing data from the Temp State array is used to build a new, or add on the the existing Active User Favorites State. Locations in the state are visually displayed as cards._  
+  * favs: The title location as a string of active user favorites.  
+  * favsLatLng: Contains an array of lat long coordinates used in the fetchBasicDeatils ActionCreator.
+  * favsWeatherData: Contains an array of weather data returned from fetch to Dark Sky API.
+  * favsFullData: generated from a successful response that's carried back from the Dark Sky API. Using response and existing data to build the final basic favorites weather card(s) in the main contain. This data is the farthest away in terms of how close it is functionally to any other function that may invoke a state change. This was done by design to avoid any potential errors that may randomly occur during active use across multiple user. 
  
+  
 ***  
 ***  
   
-#### Global Application Data Specifications  
-###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
-  
+#### Basic Weather Favorite Card State (Edit Button Is Active)  
+###### _This state is described in detail in the previous section, Reference Basic Weather Favorite Card State information for all relevant detail_  
   
 3. #### TODO State
-![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen3.png)  
+![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen3.png)  \
   
   
-##### Specs  
-  
-* React  
-
- 
-  
-* Redux  
-  
-
- 
 ***  
 ***  
   
-#### Global Application Data Specifications  
-###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
-  
+#### Individual Favorite Detail State  
+###### _This state represents a more detailed weather description for a single location not applicable for the Basic Favorite Weather Card State. The data needed to generate a UI that matches the requirements described in the wireframe forces a significant increase in the size of the response from the Dark Sky API. So much so that simply piggy backing this data from the fetchBasicDetails ActionCreator ****SIGNIFICANTLY**** reduces overall application performance with each additional favorite location added by the user. To combat this, a separate request is made entirely to the Dark Sky API and is provided via an entirely different ActionCreator altogether (found in its own Actions group of IndividualFavoriteDetails). Though an additional request is made, the performance hit the app takes is negligible and alongside the loading display feels like a natural app transition all around._  
   
 4. #### TODO State
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen4.png)  
   
-  
 ##### Specs  
   
 * React  
+  * IndividualDetailContainer: is conditionally rendered within the Main Container based on a false Empty State and a true Selected. Is Composed of Four Stateless Functional Components.    
 
  
   
