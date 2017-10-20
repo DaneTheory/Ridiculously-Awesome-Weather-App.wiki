@@ -66,7 +66,7 @@ When looking at wireframes we are often provided with various designs that visua
   
 ###### _Feeling the Christmas morning joy creeping in yet?_  
   
-No? Did you skip coffee this morning?  
+No? Did you skip coffee this morning or something?  
   
 ****When building an application using React and Redux, wireframes become something much more than a design reference with an interesting color scheme.****  
 They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes provide a window into the very soul of our entire application. Before writing any code at all, we can clearly plan out out the necessary components we will need to build in React. Before we even open our favorite IDE, we can effectively compose a list of each state our application will need to provide in order to ensure the correct UX intended for the end user and thusly map out exactly what our data will need to look like along the entire application life-cycle.  
