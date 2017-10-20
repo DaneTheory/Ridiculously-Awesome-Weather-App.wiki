@@ -166,22 +166,13 @@ They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes 
   
 ***  
 ***  
-  
-#### Basic Weather Favorite Card State (Edit Button Is Active)  
-###### _This state is described in detail in the previous section, Reference Basic Weather Favorite Card State information for all relevant detail_  
-  
-3. #### Basic Weather Favorite Card State (Edit Button Is Active) 
-![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen3.png)  \
-  
-  
-***  
-***  
+
   
 #### Individual Favorite Detail State  
 ###### _This state represents a more detailed weather description for a single location not applicable for the Basic Favorite Weather Card State. The data needed to generate a UI that matches the requirements described in the wireframe forces a significant increase in the size of the response from the Dark Sky API. So much so that simply piggy backing this data from the fetchBasicDetails ActionCreator ****SIGNIFICANTLY**** reduces overall application performance with each additional favorite location added by the user. To combat this, a separate request is made entirely to the Dark Sky API and is provided via an entirely different ActionCreator altogether (found in its own Actions group of IndividualFavoriteDetails). Though an additional request is made, the performance hit the app takes is negligible and alongside the loading display feels like a natural app transition all around._  
   
 4. #### Individual Favorite Detail State
-![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen4.png)  
+![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen5.png)  
   
 ##### Specs  
   
@@ -205,27 +196,6 @@ They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes 
 ###### _After completing the code challenge, I took care of a few of the bonus requests as well. No screenshot or wireframe was provided for these, but I will be adding an animated GIF to these docs soon to showcase the additions._  
   
 5. #### Bonus Options State (No current picture/GIF available, but will be soon!)
-![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen5.png)  
-  
-  
-##### Specs  
-  
-* React  
-
- 
-  
-* Redux  
-  
-
- 
-***
-***  
-  
-#### Global Application Data Specifications  
-###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
-  
-  
-6. #### TODO State
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen6.png)  
   
   
@@ -239,21 +209,6 @@ They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes 
   
 
  
-***
-  
- 
-  
-  
-  
- 
-  
-  
-  
-  
-  
-
 ***  
   
-
-
 
