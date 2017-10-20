@@ -39,12 +39,39 @@ As an engineer, this pays an obvious nod to the old adage of a "separation of co
 ###### _Why?_  I'm glad you asked.  
 
 We know our application UI (a.k.a the View layer) falls to React. We also know that the data driving our application will be Redux's responsibility. _Soooo?_  
+
+#### Two reasons:  
+*** 
+
+1.) ****What are wireframes but the UI guide represented as components?****  
+Nicely designed, well organized components that show us exactly what we need to create with React. A header, the body, buttons, a navigation bar, etc. These are all commonly found in wireframes and are all going to be converted into React components for our application. What's even more fantastic are the various component designs within the wireframe itself. Simply observing a wireframe can easily illustrate any nesting or relational concerns between components. This provides the opportunity to more effectively plan and dissect the build and its scope before we even start.  
+
+##### PRO-TIP:  _Got wireframes where the UI is driven nearly entirely by data?_  
+###### It's not React's problem, why should it be yours? Focus on using React to build the UI. Mock the data however you prefer. Then, when it comes time to wire up your React components to the Redux Store, simply "unplug" the cord from your mock data and replace it with Redux.  
+###### _However_, this plug and play technique may not always work.  
+###### If it does ****NOT**** work, it is not the fault of React nor the fault of Redux. Responsibility rests with the person(s) who used these utilities/tools to craft an ineffective component architecture.  As the saying goes:  
+###### _"It's a poor craftsman that blames his tools."_  
+###### Spending more time and diligence on planning rather than jumping directly into building something is how we work smarter, not harder.  
+
+***
+
+2.) ****What are wireframes but the UX guide represented as state?****
+###### _State? Say what?_
+If application "state" is a new concept for you, no worries. It isn't particularly difficult to grasp, and more than likely you'll discover you did already know the meaning but just were unfamiliar with the hip, jive lingo commonly used when discussing the flow and structural representation of data in an application. Simply put, an application's "state" is just that, the state of the application at any one time. For example, when shopping online at Amazon.com you have a digital "cart" to store items intended for purchase. If the cart is empty, the cart's "state" is exactly that, empty. From this empty state, we can delve a step deeper and begin to infer what our overall application data may look like, almost like a snapshot. An empty cart means your current pending item total for checkout is zero. The current total cost of your cart would, likewise, be zero as well. The item amount total and item cost total represent different pieces of data, data that exists when the cart "state" is empty. This may seem trivial, but in an application dynamically driven by data understanding what our data looks like at any given state can also provide insight into what our UI may need to be in order to deliver the intended UX. For example, having a cart with an empty "state" could mean the UI should not display a "checkout" button yet. Or if the user needs to provide some kind of authorization, like a valid credit card, before browsing items can even begin, then the UI would update to reflect the intended UX based off of the available data at a given application "state". Visiting a site like Facebook, without having already logged in, would make your user "state" anonymous. The act of logging in would change your user "state" to pending. Upon successful login, your user "state" would then become user. And so on and so forth.  
+When looking at wireframes we are often provided with various designs that visually demonstrate application state. As previously described in the Facebook user login example, an anonymous user will not be able to see profile pages. A wireframe will typically demonstrate the various UX experiences needed by providing designs for each state a user will encounter in the login process.
+
+***  
+
+****The code challenge mentions wireframes provided as design reference for our React/Redux app.****  
   
-****What are wireframes but components?**** Nicely designed, well organized components that show us exactly what we need to do. Got wireframes where the UI is driven nearly entirely by data? It's not React's problem, why should it be yours? Focus on using React to build the UI. Mock the data however you prefer. Then, when it comes time to wire up your React components to the Redux Store, simply "unplug" the cord from your mock data and replace it with Redux. 
- 
-#### ****This plug and play technique won't always work perfectly, but more often than not, it does work fantastically well.****  
- 
-If it does ****not**** work, it is not the fault of React nor the fault of Redux. Responsibility rests with the person(s) who used these utilities/tools to craft an ineffective component architecture. As the saying goes:
-###### _"It's a poor craftsman that blames his tools."_
+###### _Feeling the Christmas morning joy creeping in yet?_  
+  
+No? Did you skip coffee this morning?  
+  
+****When building an application using React and Redux, wireframes become something much more than a design reference with an interesting color scheme.****  
+They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes provide a window into the very soul of our entire application. Before writing any code at all, we can clearly plan out out the necessary components we will need to build in React. Before we even open our favorite IDE, we can effectively compose a list of each state our application will need to provide in order to ensure the correct UX intended for the end user and thusly map out exactly what our data will need to look like along the entire application life-cycle.  
+  
+![alt text](https://media.giphy.com/media/dkGhBWE3SyzXW/giphy.gif)  
+  
 
 
