@@ -200,15 +200,22 @@ They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes 
   
   
 ##### Specs  
+  * Added an Icon Menu to the Navbar that when clicked displays: A button to toggle all Degrees between Celsius and Fahrenheit, complete with a switch component hacked to reflect the change in state in an animated fashion. An non-clickable cell containing the current number of favorites the user has selected. Updates correctly when adding or deleting favorites. And finally, a master reset button to remove all selected favorites in fell swoop. This seemed like a logical UI move to create a more intuitive UX. Removing favorites individually feels tedious and this works well to solve that problem.  
+  * Degree Type Toggle Button: As mentioned, clicking this changes all degrees between Celsius and Fahrenheit dynamically on the fly. A cool addition was getting this to "persist" between state changes. This means changing the Degree type to Celsius (Fahrenheit by default) while viewing the user's currently selected favorites in card form, but then clicking a card to get to the Detailed display persists Celsius as being the degree type displayed. This remains true in nearly all cases, even removing all favorites or ****ADDING**** any amount of new favorites will not affect its state. The Degree type listed in the menu on click it the Degree type the user is seeing.  
   
-* React  
-
- 
   
-* Redux  
-  
-
- 
+***
 ***  
+***  
+  
+  
+# Additional Notes and Features  
+  * Persistence: Using local storage, all currently selected User favorites (i.e. those seen in Basic Favorite Weather Card State) are cached to the Browser local storage. Refreshing the page, navigating away to another URL, etc. does not affect the state of selected Favorites. They are always there. This solves the persistence part of this code challenge as described:
+#### >_" If the user refreshes the browser their favorite cities should continue to show on the landing page."  
+  * Default Error Page Display: I chose, as a personal challenge/preference, to forego the traditional history state change via the URL to navigate around the application. My reasoning for this was not an attempt to be combative, not at all actually. Looking at the wireframes first and then throughout the entire development process I never felt like I was using something based in the browser. It felt entirely like an actual standalone application or even mobile experience versus anything typically found on the interwebz. I took this thought process and applied it to my build methodology, forcing user navigation to be delegated to a series of conditionals inherit within the app itself. This admittedly added some extra code bloat. Using React and Redux adds much more boilerplate than I typical enjoy. What's a little extra? All that being said, I still took care to solve this part of the challenge:  
+#### >_Navigating to a city not in the user's favorite's list - You do not have to implement this, but have at least have an error state.  
+  
+If the user tries altering the URL in any way and then subsequently tries to navigate to said URL, a 404 error page is displayed. It includes a custom Icon and styling, along with a link to get right back to the actuall weather app. State remains preserved even if you hit the Error page and come back.
+  
   
 
