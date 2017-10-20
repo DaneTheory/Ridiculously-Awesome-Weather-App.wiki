@@ -89,17 +89,30 @@ They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes 
   
 ##### Specs  
   
-* React Components  
-  * Main App Container - ( overall App wrap container ) 
-  * Navbar Container - ( Navbar Wrap container ) 
-  * Main Container - ( Main Wrap container ) 
-  * FAB Container - ( FAB Wrap container ) 
+* React Components
+  * Loadable - (A third part React component used to make loading animations easier to do between relevant state changes. 
+  * App Container - (Highest level Container component which is composed of the three Containers listed directly below) 
+  * Main Container
+  * Navbar Container
+  * FAB Container
   
 * Redux  
   
+ ****GLOBAL STATES****
+  * Empty State: No favorite weather cards created  
+  * Selected State: Basic Card thats clicked expands into full detailed page about weather for selected location
+  * Active State: When the edit button is clicked and Basic Cards can be deleted.
+  * Open State: when the auto complete user input is open and user can input locations to submit for weather detais.  
+  * Loading State: Toggle on and off to show spinner as a transition between other state changes. Mostly for ensuring Google API Scripts load correctly. (This as an alternative to including the Google API script in the head of the index.html to avoid bad practice and bottleneck on page performance.
+  * Error State: error loading Google API script state.
+  * Loaded State: the success state called after Loading state completes.  
+  
+ ****GOOGLE 3RD PARTY SCRIPT LOAD STATES**** - (Unfortunately, the boilerplate provided with the code challenge is configured to use Webpack and Webpack-dev-server with minimal config settings provided. Out of the box, Webpack-dev-server does not support loading 3rd party scripts into the injection process without some serious hacking around. Since the primary motivator behind using webpack-dev-server was to retain use/config of working Hot module Reload setup, then a better alternative that I have used in the past is to setup webpack, but forego the included dev-server. Instead, I've enjoyed to many benefits that you can get from proxying webpack itself into BrowserSync's server, which is actually an express server with BrowserSync wrapper. Since that server would be just another Express server, handling the injection of 3rd party dev deps becomes no problem at all. TO avoid the bad practice of included the script tag in the head of my index page, I'm using a React module to handle loading the script instead. This module simple loads the necessary 3rd party script you program it to load. It provides states to handle as helpers, though the original loading globals I created work just fine without them. Included them as a safety measure just in case something failed using this react component.)
+  * scriptLoading: Equivalent to Loading State
+  * scriptLoaded: Equivalent to Load State
+  * scriptError: Equivalent to Error State  
   
 
- 
 ***  
 ***  
   
