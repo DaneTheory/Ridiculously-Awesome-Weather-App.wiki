@@ -39,10 +39,12 @@ As an engineer, this pays an obvious nod to the old adage of a "separation of co
 ###### _Why?_  I'm glad you asked.  
 
 We know our application UI (a.k.a the View layer) falls to React. We also know that the data driving our application will be Redux's responsibility. _Soooo?_  
-What are wireframes but components. Nicely designed, well organized components that show us exactly what we need to do. Got wireframes where the UI is driven nearly entirely by data? It's not React's problem, why should it be yours? Focus on using React to build the UI. Mock the data however you prefer. Then, when it comes time to wire up your React components to the Redux Store, simply "unplug" the cord from your mock data and replace it with Redux. 
+  
+****What are wireframes but components?**** Nicely designed, well organized components that show us exactly what we need to do. Got wireframes where the UI is driven nearly entirely by data? It's not React's problem, why should it be yours? Focus on using React to build the UI. Mock the data however you prefer. Then, when it comes time to wire up your React components to the Redux Store, simply "unplug" the cord from your mock data and replace it with Redux. 
  
-****This plug and play technique won't always work perfectly, but more often than not, it does work fantastically well.****  
-It's not the fault of React nor the fault of Redux. Responsibility rests with the person(s) who used these utilities/tools to craft an ineffective component architecture. As the saying goes:
+#### ****This plug and play technique won't always work perfectly, but more often than not, it does work fantastically well.****  
+ 
+If it does ****not**** work, it is not the fault of React nor the fault of Redux. Responsibility rests with the person(s) who used these utilities/tools to craft an ineffective component architecture. As the saying goes:
 ###### _"It's a poor craftsman that blames his tools."_
 
 
