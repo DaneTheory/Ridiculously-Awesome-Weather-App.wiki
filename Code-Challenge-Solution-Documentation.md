@@ -150,7 +150,7 @@ They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes 
   * Edit Button Component - Is conditionally rendered within Navbar Container based on Empty State. If Empty State is true, the button is not displayed. If the opposite is true, the edit button is clearly displayed and ready for action. It's active state (achieved on user click) toggles a delete button for each active basic favorite weather card. It also changes the components test from Edit to Save. Again, if and when the user clicks on either of the two available buttons to add additional favorites then the Edit Buttons active State is diabled.
   
 * Redux  
-  ****In order to provide the end user with a better overall UX, two separate states are used here to handle desired favorite locations. First is the ****Temp Favorites State****, second is the ****Selected Favorites State****.  
+  ##### In order to provide the end user with a better overall UX, two separate states are used here to handle desired favorite locations. First is the ****Temp Favorites State****, second is the ****Selected Favorites State.  
  ****Temp Favorites State****  
  _When the user clicks either of the two buttons available that trigger the input dialog display to search for favorite locations, and subsequently selects multiple locations via the autocomplete input field within the dialog model, a temporary list of favorites is generated which reference the current state of locations active in the actual dialog itself. Since no wireframe was provided for what the user input dialog should look and act/feel like , I chose to go with what I felt would be a UX I would enjoy using. On search using the autocomplete dialog, the user can select up to 5 locations at one time to add to their favorites (and subsequently generating corresponding basic favorite weather cards for). The user can remove an unwanted selection before submission by clicking the provided X icon located on each location tag currently selected. This fires off an action which removes the user selected location from the Temp Favorites State array. The user then is visually notified of the removal by decreasing the number of currently active selections in the Dialog by one. The user can see in advance before the 5 location selection max and avoid any surprises from forgetting the current number versus the hard limit in a manual fashion. A better UX overall, I believe. Also, temp favorites may not be duplicated and code was written to ensure this seamless experience would always be consistent. If the user has many active favorites currently selected, they do not need to worry about accidentally duplicating location choices. This occurs twice, once if the user selects a location already present in the Temp location state array ****AND**** if the user selects a location already available in the current active list of favorites (i.e. denoted as basic favorite weather cards.) When the user is satisfied with their 5 location selections and clicks submit, Then the currently active temp locations from the input dialog are passed off to the fetchBasicDetails function referenced above. All subsequently selected favorite locations are passed to the function as well. This ensures no data currently displayed ends up going stale and inaccurate because of a lack of use to manually update_  
   * location: a temporary holder for the user's input value in the dialog modal.
@@ -170,7 +170,7 @@ They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes 
 #### Basic Weather Favorite Card State (Edit Button Is Active)  
 ###### _This state is described in detail in the previous section, Reference Basic Weather Favorite Card State information for all relevant detail_  
   
-3. #### TODO State
+3. #### Basic Weather Favorite Card State (Edit Button Is Active) 
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen3.png)  \
   
   
@@ -180,28 +180,31 @@ They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes 
 #### Individual Favorite Detail State  
 ###### _This state represents a more detailed weather description for a single location not applicable for the Basic Favorite Weather Card State. The data needed to generate a UI that matches the requirements described in the wireframe forces a significant increase in the size of the response from the Dark Sky API. So much so that simply piggy backing this data from the fetchBasicDetails ActionCreator ****SIGNIFICANTLY**** reduces overall application performance with each additional favorite location added by the user. To combat this, a separate request is made entirely to the Dark Sky API and is provided via an entirely different ActionCreator altogether (found in its own Actions group of IndividualFavoriteDetails). Though an additional request is made, the performance hit the app takes is negligible and alongside the loading display feels like a natural app transition all around._  
   
-4. #### TODO State
+4. #### Individual Favorite Detail State
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen4.png)  
   
 ##### Specs  
   
 * React  
-  * IndividualDetailContainer: is conditionally rendered within the Main Container based on a false Empty State and a true Selected. Is Composed of Four Stateless Functional Components.    
-
- 
+ ****IndividualDetailContainer IMPORTANT Notes****  
+ ##### The background color of this container is the same as the unique color is had from the Basic Favorite Weather Card State. An SVG containing a gradient is provided as a Stateless Functional Component and thusly rendered with the container and then styled appropriately to reflect wireframe requirements. One unique fact that really makes this Container shine is the Graph Component. Rather than rely on traditionally used graphing libraries like D3JS, ChartJS, or ChartistJS to generate this visual design, I instead opted for the dependency free route by generating HTML elements to build the graph dynamically. A bit of math was used to calculate the dynamic cell sizes. Then a 3rd party NPM library for generating complimentary called chromatism colors was brought in to generate the cell background colors. More math was used to ensure these values where visually appealing, while at the same time reaming completely random. No one graph display is ever like another. Instead of using simple rgba black to handle the cell color and alpha needed to reflect what is shown in the wireframes, only to run into visually unsettling color clashes from cards that did not look good with the black; I side stepped this issue completely by dynamically generated complimentary colors with alpha to always match the card it is display on. Another note of interest is in the grid generation found in this component. A pure CSS solution using a combination of Flexbox techniques as well as the brand new Grid style CSS display.      
+  * IndividualDetailContainer: is conditionally rendered within the Main Container based on a false Empty State and a true Selected State. Is Composed of Four Stateless Functional Components: IndividualDetailHeroComponent, IndividualDetailForecastComponent, IndividualDetailGraphComponent, and HourlyGraphComponent which is a sub-component to the IndividualDetailGraphComponent.  
+  * IndividualDetailHeroComponent: Contains the display logic needed to generate what is in the wireframe. represents the top left design from the wireframe.
+  * IndividualDetailForecastComponent: Contains the display logic needed to generate what is in the wireframe. represents the top right design from the wireframe. 
+  * IndividualDetailGraphComponent: Contains the display logic needed to generate what is in the wireframe. represents the bottom middle design from the wireframe.
+   * HourlyGraphComponent: Contains the display logic needed to generate what is in the wireframe. represents the graph found in the IndividualDetailGraphComponent design from the wireframe.  
   
 * Redux  
+ ****SEE IndividualDetailContainer IMPORTANT Notes**** for relevant state info on this Container.  
   
-
- 
+  
 ***  
 ***  
   
-#### Global Application Data Specifications  
-###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
+#### Bonus Options State  
+###### _After completing the code challenge, I took care of a few of the bonus requests as well. No screenshot or wireframe was provided for these, but I will be adding an animated GIF to these docs soon to showcase the additions._  
   
-  
-5. #### TODO State
+5. #### Bonus Options State (No current picture/GIF available, but will be soon!)
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen5.png)  
   
   
