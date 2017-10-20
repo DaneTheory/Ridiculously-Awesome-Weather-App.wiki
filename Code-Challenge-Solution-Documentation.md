@@ -76,26 +76,169 @@ They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes 
   
 ***  
   
+  
+
 ### The Build Strategy  
 ##### Below are screenshots taken from the original wireframes provided as a Sketch file with the code challenge.  
   
 ***  
+***  
+  
+#### Global Application Data Specifications  
+###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
+  
+##### Specs  
+  
+* React Components  
+  * Main App Container - ( overall App wrap container ) 
+  * Navbar Container - ( Navbar Wrap container ) 
+  * Main Container - ( Main Wrap container ) 
+  * FAB Container - ( FAB Wrap container ) 
   
 
+* Redux  
+  
+
+ 
+***  
+***  
+  
+#### Global Application Data Specifications  
+###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
+  
+  
 1. #### TODO State  
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen1.png)  
+  
 
+##### Specs  
+  
+* React  
+
+ 
+  
+* Redux  
+  
+
+ 
+***  
+***  
+  
+#### Global Application Data Specifications  
+###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
+  
+  
+2. #### TODO State
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen2.png)  
+  
+  
+##### Specs  
+  
+* React  
 
+ 
+  
+* Redux  
+  
+
+ 
+***  
+***  
+  
+#### Global Application Data Specifications  
+###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
+  
+  
+3. #### TODO State
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen3.png)  
+  
+  
+##### Specs  
+  
+* React  
 
+ 
+  
+* Redux  
+  
+
+ 
+***  
+***  
+  
+#### Global Application Data Specifications  
+###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
+  
+  
+4. #### TODO State
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen4.png)  
+  
+  
+##### Specs  
+  
+* React  
 
+ 
+  
+* Redux  
+  
+
+ 
+***  
+***  
+  
+#### Global Application Data Specifications  
+###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
+  
+  
+5. #### TODO State
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen5.png)  
+  
+  
+##### Specs  
+  
+* React  
 
+ 
+  
+* Redux  
+  
+
+ 
+***
+***  
+  
+#### Global Application Data Specifications  
+###### _During the initial examination of each wireframe, shared commonalities that exist between all states became apparent. As such, the first step to completing the code challenge is to assess and compile a list of all global application data._  
+  
+  
+6. #### TODO State
 ![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen6.png)  
   
+  
+##### Specs  
+  
+* React  
+
  
+  
+* Redux  
+  
+
+ 
+***
+  
+ 
+  
+  
+  
+ 
+  
+  
+  
+  
+  
+
 ***  
   
 
