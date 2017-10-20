@@ -30,7 +30,8 @@ As an engineer, this pays an obvious nod to the old adage of a "separation of co
 ![alt text](https://media.giphy.com/media/q4sdF9tchap6E/giphy.gif)  
 
 
-***
+***  
+
 ### Let's Get Started
 > ##### _"You should also use React Toolbox to follow the material design wireframes we've provided."_
 
@@ -73,5 +74,30 @@ They serve as the ****ultimate**** cheatsheet for rapid development. Wireframes 
   
 ![alt text](https://media.giphy.com/media/dkGhBWE3SyzXW/giphy.gif)  
   
+***  
+  
+### The Build Strategy  
+##### Below are screenshots taken from the original wireframes provided as a Sketch file with the code challenge.  
+  
+***  
+  
+
+1. #### TODO State  
+![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen1.png)  
+
+![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen2.png)  
+
+![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen3.png)  
+
+![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen4.png)  
+
+![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen5.png)  
+
+![alt text](https://github.com/DaneTheory/Ridiculously-Awesome-Weather-App/blob/master/images/screen6.png)  
+  
+ 
+***  
+  
+
 
 
